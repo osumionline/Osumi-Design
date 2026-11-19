@@ -91,20 +91,35 @@
       },
       "projectType": "library",
       "root": "projects/osumi-design",
-      "sourceRoot": "projects/osumi-design/src",
+      "sourceRoot": "projects/osumi-design",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/osumi-design/ng-package.json"
+            "tsConfig": "projects/osumi-design/tsconfig.lib.json",
+            "outputPath": "dist/osumi-design",
+            "assets": [
+              {
+                "glob": "styles",
+                "input": "projects/osumi-design"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/osumi-design/schematics",
+                "output": "/schematics"
+              }
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": ["projects/osumi-design/styles"]
+            }
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/osumi-design/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/osumi-design/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
           "defaultConfiguration": "production"

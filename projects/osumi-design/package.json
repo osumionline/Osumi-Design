@@ -2,6 +2,9 @@
   "name": "@osumi/design",
   "version": "0.0.1",
   "description": "Osumi Design components for Angular projects.",
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
   "author": "Iñigo Gorosabel",
   "license": "MIT",
   "bugs": {
@@ -16,9 +19,6 @@
     "@angular/core": "^19.0.0",
     "@angular/forms": "^19.0.0",
     "@angular-devkit/schematics": "^19.0.0"
-  },
-  "dependencies": {
-    "tslib": "^2.3.0"
   },
   "sideEffects": false,
   "private": false,
